@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff6b6b,#ff9f43,#f368e0,#54a0ff);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    padding:20px;
+    color:white;
+    z-index:10;
+}
+
+h1{
+    font-size:3rem;
+    text-shadow:0 0 15px rgba(255,255,255,0.7);
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.cake{
+    font-size:5rem;
+    margin:20px 0;
+    animation:spin 8s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.message{
+    font-size:1.2rem;
+    max-width:600px;
+    margin:auto;
+    line-height:1.6;
+}
+
+.name{
+    color:#fff700;
+    font-weight:bold;
+    font-size:1.5rem;
+}
+
+.glow{
+    animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:
+        0 0 20px white,
+        0 0 30px #ffea00,
+        0 0 40px #ffea00;
+    }
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    font-size:40px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-20px;
+    opacity:0.8;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    .cake{
+        font-size:4rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .name{
+        font-size:1.3rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="glow">🎉 Happy Birthday 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        Wishing you a day filled with happiness, laughter,
+        love, and unforgettable memories! <br><br>
+
+        <span class="name">Have an Amazing Birthday! 🎁✨</span>
+    </p>
+</div>
+
+<script>
+// Confetti Generator
+function createConfetti() {
+    const colors = [
+        "#ff4757",
+        "#ffa502",
+        "#2ed573",
+        "#1e90ff",
+        "#e84393",
+        "#f9ca24"
+    ];
+
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    const size = Math.random() * 10 + 5;
+    confetti.style.width = size + "px";
+    confetti.style.height = size + "px";
+
+    confetti.style.animationDuration =
+        (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+        confetti.remove();
+    }, 7000);
+}
+
+setInterval(createConfetti, 80);
+
+// Floating Balloons
+const balloons = ["🎈","🎈","🎈","🎈","🎈"];
+
+function createBalloon(){
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+
+    balloon.innerHTML =
+        balloons[Math.floor(Math.random()*balloons.length)];
+
+    balloon.style.left =
+        Math.random() * window.innerWidth + "px";
+
+    balloon.style.animationDuration =
+        (Math.random()*6 + 8) + "s";
+
+    document.body.appendChild(balloon);
+
+    setTimeout(()=>{
+        balloon.remove();
+    },15000);
+}
+
+setInterval(createBalloon,1000);
+</script>
+
+</body>
+</html>
